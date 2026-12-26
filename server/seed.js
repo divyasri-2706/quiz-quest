@@ -1,0 +1,11 @@
+import 'dotenv/config';
+import mongoose from 'mongoose';
+import Question from './models/Question.js';
+import { starterQuestions } from './data/questions.js';
+const uri = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/quizquest';
+await mongoose.connect(uri);
+await Question.deleteMany({});
+await Question.insertMany(starterQuestions);
+console.log(`Seeded ${starterQuestions.length} starter questions.`);
+console.log('Add the remaining questions for each subject and level in server/data/questions.js.');
+await mongoose.disconnect();
